@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TaskFocus - Modern To-Do</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f7f9fb",
+                        "surface-tint": "#004ced",
+                        "primary-fixed": "#dde1ff",
+                        "on-primary-fixed": "#001452",
+                        "outline-variant": "#c3c5d9",
+                        "on-background": "#191c1e",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#b7c4ff",
+                        "on-secondary-fixed": "#0b1c30",
+                        "primary": "#003ec7",
+                        "tertiary-fixed": "#6ffbbe",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#002113",
+                        "on-secondary-container": "#54647a",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-primary-container": "#dfe3ff",
+                        "surface-container": "#eceef0",
+                        "on-primary": "#ffffff",
+                        "background": "#f7f9fb",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#2d3133",
+                        "secondary": "#505f76",
+                        "surface-dim": "#d8dadc",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#72fec0",
+                        "tertiary": "#005a3c",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "secondary-container": "#d0e1fb",
+                        "surface-container-low": "#f2f4f6",
+                        "on-surface-variant": "#434656",
+                        "on-primary-fixed-variant": "#0038b6",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#b7c4ff",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "surface-variant": "#e0e3e5",
+                        "on-surface": "#191c1e",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "tertiary-container": "#007550",
+                        "outline": "#737688",
+                        "primary-container": "#0052ff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#d3e4fe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "stack-gap": "12px",
+                        "gutter": "16px",
+                        "container-max": "800px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            user-select: none;
+        }
+        .task-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .task-card:hover {
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.08);
+        }
+        .task-checked {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+        .hide { display: none; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e0e3e5; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-background w-full top-0 sticky z-40">
+<div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<h1 class="font-headline-md text-headline-md font-bold text-on-background dark:text-on-background">TaskFocus</h1>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-secondary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors p-2 rounded-full active:opacity-80 transition-all">calendar_today</button>
+<button class="material-symbols-outlined text-secondary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors p-2 rounded-full active:opacity-80 transition-all">settings</button>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-8">
+<!-- Input Section -->
+<section class="mb-10">
+<div class="flex items-center gap-3">
+<div class="relative flex-1 group">
+<input autocomplete="off" class="w-full bg-transparent border-b border-outline-variant focus:border-primary-container focus:ring-0 text-headline-sm font-headline-sm py-2 transition-all outline-none" id="taskInput" placeholder="Add a task" type="text"/>
+</div>
+<button class="bg-primary-container text-on-primary font-bold px-6 py-3 rounded-xl hover:shadow-lg active:scale-95 transition-all" id="addTaskBtn">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</section>
+<!-- Task Content Empty State / List -->
+<div class="flex flex-col gap-stack-gap min-h-[400px]" id="taskList">
+<!-- Tasks will be injected here -->
+</div>
+<!-- Empty State Visual -->
+<div class="hidden flex flex-col items-center justify-center py-20 text-center text-on-surface-variant" id="emptyState">
+<span class="material-symbols-outlined text-6xl mb-4 opacity-20">task_alt</span>
+<p class="font-headline-sm text-headline-sm">Focus on what matters.</p>
+<p class="font-body-md text-body-md">You're all caught up for now.</p>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-gutter bg-surface-container-lowest dark:bg-inverse-surface shadow-[0px_-4px_12px_rgba(0,0,0,0.05)] rounded-t-full">
+<button class="filter-btn flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform duration-200" data-filter="All">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="font-label-md text-label-md mt-0.5">All</span>
+</button>
+<button class="filter-btn flex flex-col items-center justify-center text-on-secondary-container px-4 py-1 hover:bg-surface-container-high transition-transform duration-200 active:scale-90" data-filter="Active">
+<span class="material-symbols-outlined" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+<span class="font-label-md text-label-md mt-0.5">Active</span>
+</button>
+<button class="filter-btn flex flex-col items-center justify-center text-on-secondary-container px-4 py-1 hover:bg-surface-container-high transition-transform duration-200 active:scale-90" data-filter="Completed">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+<span class="font-label-md text-label-md mt-0.5">Completed</span>
+</button>
+</nav>
+<script>
+        const taskInput = document.getElementById('taskInput');
+        const addTaskBtn = document.getElementById('addTaskBtn');
+        const taskList = document.getElementById('taskList');
+        const emptyState = document.getElementById('emptyState');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        let tasks = [
+            { id: 1, text: "Define project core architecture", completed: false, priority: "high" },
+            { id: 2, text: "Draft initial stakeholder report", completed: true, priority: "medium" },
+            { id: 3, text: "Review minimalist design principles", completed: false, priority: "low" }
+        ];
+
+        let currentFilter = 'All';
+
+        function renderTasks() {
+            taskList.innerHTML = '';
+            const filteredTasks = tasks.filter(task => {
+                if (currentFilter === 'Active') return !task.completed;
+                if (currentFilter === 'Completed') return task.completed;
+                return true;
+            });
+
+            if (filteredTasks.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                filteredTasks.forEach(task => {
+                    const card = document.createElement('div');
+                    card.className = `task-card flex items-center bg-surface-container-lowest p-4 rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-transparent hover:border-surface-container-high`;
+                    
+                    const priorityColor = task.priority === 'high' ? 'bg-error-container text-on-error-container' : 
+                                        task.priority === 'medium' ? 'bg-secondary-container text-on-secondary-container' : 
+                                        'bg-tertiary-fixed text-on-tertiary-fixed';
+
+                    card.innerHTML = `
+                        <button onclick="toggleTask(${task.id})" class="mr-4 flex-shrink-0 group">
+                            <span class="material-symbols-outlined text-primary-container ${task.completed ? 'fill-icon' : ''}" style="font-variation-settings: 'FILL' ${task.completed ? 1 : 0};">
+                                ${task.completed ? 'check_circle' : 'radio_button_unchecked'}
+                            </span>
+                        </button>
+                        <div class="flex-1">
+                            <span class="font-body-lg text-body-lg text-on-surface ${task.completed ? 'task-checked' : ''}">${task.text}</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${priorityColor}">${task.priority}</span>
+                            <button onclick="deleteTask(${task.id})" class="text-on-surface-variant hover:text-error transition-colors">
+                                <span class="material-symbols-outlined text-[20px]">delete</span>
+                            </button>
+                        </div>
+                    `;
+                    taskList.appendChild(card);
+                });
+            }
+            updateNavStyles();
+        }
+
+        function addTask() {
+            const text = taskInput.value.trim();
+            if (text) {
+                const newTask = {
+                    id: Date.now(),
+                    text: text,
+                    completed: false,
+                    priority: "medium"
+                };
+                tasks.unshift(newTask);
+                taskInput.value = '';
+                renderTasks();
+            }
+        }
+
+        function toggleTask(id) {
+            tasks = tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
+            renderTasks();
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            renderTasks();
+        }
+
+        function updateNavStyles() {
+            filterBtns.forEach(btn => {
+                const label = btn.getAttribute('data-filter');
+                if (label === currentFilter) {
+                    btn.className = "filter-btn flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform duration-200";
+                } else {
+                    btn.className = "filter-btn flex flex-col items-center justify-center text-on-secondary-container px-4 py-1 hover:bg-surface-container-high transition-transform duration-200 active:scale-90";
+                }
+            });
+        }
+
+        addTaskBtn.addEventListener('click', addTask);
+        taskInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addTask();
+        });
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentFilter = btn.getAttribute('data-filter');
+                renderTasks();
+            });
+        });
+
+        // Initialize
+        renderTasks();
+    </script>
+</body></html>
